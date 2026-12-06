@@ -38,6 +38,12 @@ pipeline {
                                  fingerprint: true
             }
         }
+      stage('Build Docker Image') {
+            steps {
+                bat 'docker version'
+                bat 'docker build -t study-spot-finder:final .'
+            }
+        }
     }
 
     post {
