@@ -436,3 +436,5 @@ Further investigate CPU and memory performance.
 
 The current performance results represent local development testing rather than production benchmarks.
 
+
+Jenkins SCM polling is configured to check for repository changes approximately every five minutes.
