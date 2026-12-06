@@ -38,10 +38,10 @@ pipeline {
                                  fingerprint: true
             }
         }
-      stage('Build Docker Image') {
+         stage('Build Docker Image') {
             steps {
-                bat 'docker version'
-                bat 'docker build -t study-spot-finder:final .'
+                					bat'"C:/Users/CBrom/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" version'
+                	bat'"C:/Users/CBrom/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t study-spot-finder:final .'
             }
         }
     }
