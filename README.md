@@ -438,3 +438,5 @@ The current performance results represent local development testing rather than 
 
 
 Jenkins SCM polling is configured to check for repository changes approximately every five minutes.
+
+Jenkins SCM polling is configured to check for repository changes approximately every five minutes.
