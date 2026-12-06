@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: study-spot-finder
-          image: study-spot-finder:midterm
+          image: study-spot-finder:final
           imagePullPolicy: Never
           ports:
             - containerPort: 8080

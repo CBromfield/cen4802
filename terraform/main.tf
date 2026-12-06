@@ -15,7 +15,7 @@ resource "docker_network" "study_spot_network" {
 
 resource "docker_container" "study_spot" {
   name  = "study-spot-terraform"
-  image = "study-spot-finder:midterm"
+  image = "study-spot-finder:final"
 
   ports {
     internal = 8080

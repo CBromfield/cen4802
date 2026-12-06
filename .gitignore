@@ -8,3 +8,5 @@ target/
 *.tfplan
 crash.log
 crash.*.log
+*.tar
+load-test-results.csv

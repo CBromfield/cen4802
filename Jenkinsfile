@@ -44,6 +44,28 @@ pipeline {
                 	bat'"C:/Users/CBrom/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t study-spot-finder:final .'
             }
         }
+        stage('Terraform Deployment') {
+            steps {
+                dir('terraform') {
+                    bat 'C:/terraform/terraform.exe init -input=false'
+                    bat 'C:/terraform/terraform.exe validate'
+                    bat 'C:/terraform/terraform.exe plan -input=false -replace=docker_container.study_spot -out=deployment.tfplan'
+                    bat 'C:/terraform/terraform.exe apply -input=false -auto-approve deployment.tfplan'
+                }
+                sleep time: 30, unit: 'SECONDS'
+            }
+        }
+ stage('Automated Load Testing') {
+            steps {
+                bat 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts/load-test.ps1 -Url http://localhost:8086 -Requests 100 -Workers 4'
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'load-test-results.csv',
+                                     allowEmptyArchive: true
+                }
+            }
+        }
     }
 
     post {
